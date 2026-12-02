@@ -4,6 +4,46 @@ Các cập nhật của MoMorph V2 (Web · Figma Plugin · MCP/API). Bản phát
 
 <!-- Chỉ sửa file này ở sun-asterisk-internal/momorph docs/release-notes/; workflow sync-release-notes.yml copy sang đây, sửa ở momorph-support sẽ bị ghi đè. Mỗi lần release: thêm khối "## ngày {#ngày}" mới lên trên cùng (cả bản ja). -->
 
+## 2026-12-02 {#2026-12-02}
+
+!!! warning "Sau khi cập nhật, vui lòng"
+    - Tải lại trang web đang mở, đóng file Figma rồi mở lại file đó, sau đó mới mở Figma Plugin.
+    - Dự án thuộc tổ chức khác: cài lại plugin bằng file manifest. Xem [Cài plugin bằng file manifest](v2-user-guide.md#install-manifest).
+
+**💬 Comment trên ô của bảng spec**
+
+Bạn có thể comment ngay trên từng ô của bảng spec để trao đổi. Comment luôn gắn rõ với item nào, cột nào.
+
+- **Tạo thread và trả lời (Web)** — tạo thread comment và trả lời, đánh dấu đã giải quyết hoặc mở lại. Bạn sửa, xoá được comment của chính mình, và người xem (viewer) cũng comment được.
+- **Hiển thị comment trên ô (Web)** — rê chuột vào ô sẽ hiện icon comment. Ô có thread hiện số thread, có chấm đỏ khi còn chưa đọc. Header cột hiện số thread chưa giải quyết của cột đó.
+- **Danh sách comment của màn (Web)** — nút comment trên tab Spec mở danh sách thread của cả màn. Thread chưa đọc có dấu, lọc được theo chưa giải quyết hoặc đã giải quyết.
+- Chưa có: nhắc tên (mention) và thông báo khi có người trả lời.
+
+**🔗 Kết nối GitHub App: biết ngay khi node bị lệch so với code**
+
+Tính năng giúp bạn nắm được khi code trên GitHub đổi, thì node (spec) gắn với file đó có bị lệch so với code hay không, mà không phải kiểm tra tay.
+
+- **Kết nối bằng GitHub App (Web)** — kết nối repo qua 3 bước: cài App, chọn repo, chọn branch. Kết nối không phụ thuộc token của một người. Classic PAT chỉ dùng khi tổ chức không cài được App.
+- **Gắn node với file trong repo (MCP/API)** — badge nguồn GitHub được gắn khi AI agent tạo hoặc cập nhật node qua MCP (`upsert_node`, `apply_graph_batch`) hoặc API v1, với trường `sourceRefs` trỏ tới connection và đường dẫn file. Agent lấy `connectionId` bằng `list_connections`. Trên Web chưa có thao tác gắn tay. Trường `codeRef` chỉ tạo link sang GitHub, không kiểm tra lệch.
+- **Kiểm tra lệch tự động và thông báo** — với kết nối bằng App, mỗi lần push lên repo, MoMorph tự kiểm tra các node gắn file vừa đổi, và badge nguồn trên node đổi trạng thái. Người tạo và người duyệt node bị lệch nhận thông báo trên chuông. Kết nối bằng PAT vẫn chỉ kiểm tra khi bấm tay.
+- **Drift inbox (Web)** — một danh sách các node đã lệch so với code, có thể ghim lại version mới cho nhiều node cùng lúc. Node của thông báo lệch được đánh dấu trong danh sách.
+- Gỡ App khỏi repo thì kết nối chuyển sang trạng thái bị thu hồi.
+
+**🖼️ Ảnh preview của màn chuyển sang PNG**
+
+- **Figma Plugin** — preview và badge số dùng ảnh PNG thay cho SVG, nên frame nhiều ảnh mở nhẹ hơn và không làm plugin trắng màn hình.
+- **Tab Spec (Web)** — hiện ảnh PNG mà plugin đã sync. Frame sync trước bản này vẫn hiện ảnh cũ cho tới lần sync sau.
+
+**✏️ Sửa node**
+
+- Đặt Markdown note, Mermaid hoặc Web Embed lên board là mở ngay chế độ sửa.
+
+**📄 Tab Spec**
+
+- Ô Destination trên Web gợi ý các màn của file, giống trên plugin.
+- Lịch sử version của bảng spec đếm đúng số lần lưu trong version gộp, và chip lịch sử chỉ hiện ở ô có giá trị cũ.
+- Kéo hàng bằng nút kéo vẫn dùng được khi con trỏ nằm trên chip comment.
+
 ## 2026-11-26 {#2026-11-26}
 
 !!! warning "Sau khi cập nhật, vui lòng"
