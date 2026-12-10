@@ -4,6 +4,38 @@ Các cập nhật của MoMorph V2 (Web · Figma Plugin · MCP/API). Bản phát
 
 <!-- Chỉ sửa file này ở sun-asterisk-internal/momorph docs/release-notes/; workflow sync-release-notes.yml copy sang đây, sửa ở momorph-support sẽ bị ghi đè. Mỗi lần release: thêm khối "## ngày {#ngày}" mới lên trên cùng (cả bản ja). -->
 
+## 2026-12-10 {#2026-12-10}
+
+!!! warning "Sau khi cập nhật, vui lòng"
+    - Tải lại trang web đang mở.
+    - **Kết nối GitHub bằng classic PAT đã ngừng hoạt động.** Vào Project Settings → GitHub, bấm **Kết nối lại** để chuyển sang GitHub App.
+    - **MCP:** cập nhật `@momorph/mcp` lên 8.0.0. Tool `get_frame_image` bỏ tham số `format` và chỉ trả ảnh PNG. Nếu bản cũ vẫn gửi `format`, tham số này bị bỏ qua và vẫn trả PNG.
+
+**📣 Nhắc tên thành viên (mention)**
+
+- Gõ `@` trong sticky note, Markdown note hoặc comment của bảng spec để nhắc một thành viên của project.
+- Người được nhắc nhận thông báo ở biểu tượng chuông. Bấm thông báo để mở đúng node hoặc đúng thread comment.
+- Thông báo comment ghi rõ item, màn, cột và đoạn đầu của tin nhắn.
+- Khi có người trả lời trong thread bạn đã comment, bạn cũng nhận thông báo trên chuông.
+
+**🔤 Chữ trên node**
+
+- Shape, sticky và Text chỉnh được căn lề, độ đậm và cỡ chữ.
+- Shape và sticky tự đổi kích thước theo lượng chữ.
+- **Text không còn tự xuống dòng theo độ rộng khung.** Text cũ có thể hiện thành một dòng dài, và Section chứa nó tự nới rộng khi mở board. Muốn xuống dòng, sửa Text và nhấn **Shift+Enter**.
+- Tab sửa của Markdown note có thanh định dạng.
+
+**🖼️ Gửi màn sang Web Canvas từ Web**
+
+- Tab Status của màn có nút **Gửi sang Web Canvas**. Nếu màn có từ 2 slide, bạn chọn slide để làm ảnh của node.
+
+**🛠️ Cải thiện khác**
+
+- Comment trên bảng spec của người khác hiện ngay, không cần tải lại trang.
+- Xoá item trong bảng spec thì thread comment của item đó cũng bị xoá. Item được archive thì thread vẫn còn.
+- Node bị người khác xoá hoặc bạn mất quyền sửa trong lúc đang sửa Markdown note hay Mermaid: MoMorph báo lý do và cho phép sao chép bản nháp chưa lưu.
+- Xem trước Mermaid chỉ ra dòng code bị lỗi.
+
 ## 2026-12-02 {#2026-12-02}
 
 !!! warning "Sau khi cập nhật, vui lòng"
