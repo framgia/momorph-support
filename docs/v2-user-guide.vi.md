@@ -344,6 +344,12 @@ flowchart LR
 !!! note "Lưu ý"
     Ảnh minh hoạ trong mục này lấy từ bản thiết kế nên có thể hơi khác màn hình thật.
 
+!!! note "Nên đọc mục nào"
+    - **Thành viên**: [5.3 Mở ứng dụng](#linked-apps-open), [5.4 Bình luận và trạng thái của thẻ](#linked-apps-cards), [5.5 Thu hồi quyền đã cấp](#linked-apps-revoke).
+    - **Người gửi mockup**: đọc thêm [5.6](#linked-apps-send).
+    - **Quản trị viên**: đọc thêm [5.7](#linked-apps-add) và [5.8](#linked-apps-manage).
+    - **Đội phát triển ứng dụng**: [5.9](#linked-apps-developers).
+
 ### 5.1 Ví dụ {#linked-apps-examples}
 
 **Review mockup.** Nhóm đang làm màn **"Danh sách đơn hàng"**. Dự án có ứng dụng liên kết tên `demo`.
@@ -360,15 +366,7 @@ flowchart TD
 
 Gửi lại không sinh thêm thẻ. Ứng dụng vẫn giữ bản v1.
 
-**Release note.** Cách làm giống ví dụ trên, chỉ khác nội dung là release note.
-
-```mermaid
-flowchart TD
-  A["1. Trước buổi release, bạn nhờ trợ lý AI tổng hợp thay đổi<br>của sprint 12 thành release note, đặt thẻ ở trang Release"]
-  A --> B["2. Trang Release có thẻ Release note sprint 12"]
-  B --> C["3. PO và khách hàng bấm thẻ để đọc,<br>góp ý bằng bình luận ngay trong ứng dụng"]
-  C --> D["4. Trợ lý AI sửa theo góp ý và gửi lại.<br>Cùng thẻ đó hiện Đã cập nhật lên v2"]
-```
+**Release note.** Cách làm giống ví dụ trên: bạn nhờ trợ lý AI tổng hợp thay đổi của sprint 12 thành release note và đặt thẻ ở trang Release. PO và khách hàng bấm thẻ để đọc, góp ý bằng bình luận; trợ lý AI sửa rồi gửi lại lên cùng thẻ đó.
 
 Ai mở thẻ cũng thấy bản mới nhất, không phải gửi lại link. Gửi lại **cùng một release note** sẽ tạo bản mới trên thẻ cũ; mỗi lần release nên có **một release note mới** với tên riêng (ví dụ "Release note sprint 12") để có thẻ riêng.
 
@@ -379,7 +377,7 @@ Vai trò là vai trò trong dự án ([bước 1.3](#invite-members)).
 | Vai trò | Làm được |
 |---|---|
 | Mọi vai trò | Xem danh sách ứng dụng, mở ứng dụng, bình luận, thu hồi quyền mình đã cấp |
-| Quản trị viên | Thêm những việc trên: thêm, sửa, xoá, tạm khoá, mở khoá ứng dụng |
+| Quản trị viên | Ngoài các việc trên: thêm, sửa, xoá, tạm khoá, mở khoá ứng dụng |
 | Người gửi mockup (nhờ trợ lý AI hoặc tự chạy lệnh) | Gửi mockup sang ứng dụng, đặt thẻ lên trang mình có quyền sửa |
 | Đội phát triển ứng dụng | Dựng ứng dụng theo yêu cầu kết nối của MoMorph ([bước 5.9](#linked-apps-developers)) |
 
@@ -414,6 +412,8 @@ Màn hình hiện **"Đang chuyển sang ứng dụng…"** trong giây lát, sa
 | **"Không tải được ảnh thu nhỏ"** | Ứng dụng không trả được ảnh, hoặc đã bị xoá | Thử nút **"Mở trong ứng dụng"**; vẫn không mở được, hãy báo quản trị viên |
 | **"Ứng dụng này đang tạm dừng"** | Quản trị viên đang tạm khoá ứng dụng | Chờ mở khoá |
 | **"Không thể mở ứng dụng này"** | Bạn không phải thành viên của dự án chứa ứng dụng | Nhờ quản trị viên thêm bạn vào dự án |
+
+Ảnh dưới dùng đúng ví dụ ở [mục 5.1](#linked-apps-examples): ứng dụng `demo`, trang Order. Nút **"Mở trong ứng dụng"** được khoanh hồng. Khung bình luận bên phải có dòng **"qua ứng dụng demo"** và một bình luận của trợ lý AI.
 
 ![Bốn trạng thái của thẻ: bình thường, đã cập nhật, không tải được ảnh thu nhỏ, không có quyền](images/v2/linked-apps-card-states.vi.png){ width="720" }
 
@@ -495,7 +495,7 @@ flowchart LR
 | **"Đang tạm khoá"** | Quản trị viên đã tạm khoá ứng dụng | Bấm **"Mở khoá"** khi muốn dùng lại |
 | **"Giới hạn IP"** | Dự án đang bật giới hạn IP ([bước 1.8](#ip-restriction)) nên không dùng được ứng dụng | Xem cài đặt giới hạn IP của dự án |
 
-![Danh sách ứng dụng với đủ các trạng thái](images/v2/linked-apps-list-statuses.vi.png){ width="720" }
+![Danh sách ứng dụng với đủ các trạng thái, nút "⋯" được khoanh hồng](images/v2/linked-apps-list-statuses.vi.png){ width="720" }
 
 !!! note "Lưu ý"
     MoMorph tự kiểm tra ứng dụng **mỗi giờ**. Khi ứng dụng lỗi kéo dài, trạng thái chuyển sang **"Chưa kết nối"** và không tự trở lại. Cần xác minh lại.
@@ -520,22 +520,25 @@ flowchart LR
 
 ### 5.9 Dành cho đội phát triển ứng dụng {#linked-apps-developers}
 
-Để kết nối với MoMorph, ứng dụng cần đáp ứng các yêu cầu sau:
+Phần này dành cho người dựng ứng dụng, người dùng thường có thể bỏ qua.
 
-1. **Chạy trên tên miền riêng**, khác tên miền của MoMorph, dùng `https`.
-2. **Tạo cặp khoá EC P-256.** Khoá bí mật chỉ nằm trên server; gửi khoá công khai (JWK có `kid`) cho quản trị viên dự án.
-3. **Chuẩn bị các đường dẫn sau:**
+??? note "Yêu cầu kết nối (bấm để mở)"
+    Để kết nối với MoMorph, ứng dụng cần đáp ứng các yêu cầu sau:
 
-    | Đường dẫn | Mục đích |
-    |---|---|
-    | `/__momorph/verify` | MoMorph gọi để xác minh ứng dụng giữ đúng khoá |
-    | URL bắt đầu đăng nhập | MoMorph đưa người dùng tới đây để bắt đầu mở ứng dụng |
-    | URL chuyển hướng | MoMorph trả mã đăng nhập về đây; server của ứng dụng đổi mã lấy thông tin người dùng |
-    | `/__momorph/items` | Nhận mockup do trợ lý AI gửi (khi ứng dụng nhận HTML) |
-    | `/__momorph/thumbnail` | Trả ảnh thu nhỏ cho thẻ trên bảng làm việc |
+    1. **Chạy trên tên miền riêng**, khác tên miền của MoMorph, dùng `https`.
+    2. **Tạo cặp khoá EC P-256.** Khoá bí mật chỉ nằm trên server; gửi khoá công khai (JWK có `kid`) cho quản trị viên dự án.
+    3. **Chuẩn bị các đường dẫn sau:**
 
-4. **Đăng nhập theo chuẩn OAuth 2.0** (authorization code + PKCE + DPoP). Có thể dùng thư viện có sẵn như `openid-client`.
-5. **Thêm ID ứng dụng và ID dự án** do quản trị viên gửi vào cấu hình, rồi báo quản trị viên bấm xác minh.
+        | Đường dẫn | Mục đích |
+        |---|---|
+        | `/__momorph/verify` | MoMorph gọi để xác minh ứng dụng giữ đúng khoá |
+        | URL bắt đầu đăng nhập | MoMorph đưa người dùng tới đây để bắt đầu mở ứng dụng |
+        | URL chuyển hướng | MoMorph trả mã đăng nhập về đây; server của ứng dụng đổi mã lấy thông tin người dùng |
+        | `/__momorph/items` | Nhận mockup do trợ lý AI gửi (khi ứng dụng nhận HTML) |
+        | `/__momorph/thumbnail` | Trả ảnh thu nhỏ cho thẻ trên bảng làm việc |
+
+    4. **Đăng nhập theo chuẩn OAuth 2.0** (authorization code + PKCE + DPoP). Có thể dùng thư viện có sẵn như `openid-client`.
+    5. **Thêm ID ứng dụng và ID dự án** do quản trị viên gửi vào cấu hình, rồi báo quản trị viên bấm xác minh.
 
 Yêu cầu bảo mật bắt buộc và đặc tả kết nối chi tiết: liên hệ nhóm MoMorph.
 
@@ -556,7 +559,11 @@ Yêu cầu bảo mật bắt buộc và đặc tả kết nối chi tiết: liê
 
 **Ứng dụng có đọc được mật khẩu hay dự án khác của tôi không?**
 
-Không. Ứng dụng chỉ biết tên, email, vai trò của bạn trong dự án này, và bình luận trên thẻ của chính ứng dụng đó.
+Không. Ứng dụng chỉ được làm đúng những việc ghi trên màn xác nhận ([mục 5.3](#linked-apps-open)):
+
+- Biết tên, email và vai trò của bạn trong dự án này.
+- Xem tên các trang bạn sửa được, đặt thẻ và viết bình luận trên thẻ của ứng dụng **dưới tên bạn**.
+- Đọc bình luận trên thẻ của ứng dụng, gồm cả tên và bình luận của thành viên khác.
 
 **Ứng dụng có mất quyền khi tôi đăng xuất khỏi MoMorph không?**
 
