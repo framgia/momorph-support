@@ -5,6 +5,7 @@ Tài liệu hướng dẫn sử dụng MoMorph. Đổi ngôn ngữ bằng menu �
 ## MoMorph V2
 
 - [Hướng dẫn sử dụng MoMorph V2](v2-user-guide.md)
+- [Hướng dẫn Ứng dụng liên kết](linked-apps.md)
 - [Hướng dẫn chuyển từ V1 sang V2](v1-to-v2-migration.md)
 - [Ghi chú phát hành MoMorph V2](v2-release-notes.md)
 

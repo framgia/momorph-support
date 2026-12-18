@@ -5,6 +5,7 @@ MoMorphの利用方法に関するドキュメントです。右上のメニュ�
 ## MoMorph V2
 
 - [MoMorph V2の使い方](v2-user-guide.md)
+- [連携アプリの使い方](linked-apps.md)
 - [V1からV2への移行](v1-to-v2-migration.md)
 - [MoMorph V2のリリースノート](v2-release-notes.md)
 
