@@ -92,7 +92,7 @@ Màn hình hiện **"Đang chuyển sang ứng dụng…"** một chút, rồi a
 
 Lần đầu mở một app, MoMorph hỏi bạn có đồng ý cho app biết một số thông tin không:
 
-![Màn xác nhận khi mở app lần đầu](images/v2/linked-apps-consent.png){ width="720" }
+![Màn xác nhận khi mở app lần đầu](images/v2/linked-apps-consent.vi.png){ width="720" }
 *Màn xác nhận lần đầu: danh sách quyền app được và không được làm, ô **"Lần sau mở ứng dụng này không cần xác nhận"**, nút **Mở ứng dụng**.*
 
 - Bấm **Mở ứng dụng** để đồng ý và vào app.
@@ -114,7 +114,7 @@ Lần đầu mở một app, MoMorph hỏi bạn có đồng ý cho app biết m
 | **"Ứng dụng này đang tạm dừng"** | Quản trị viên đang tạm khoá app | Chờ mở khoá |
 | **"Không thể mở ứng dụng này"** | Bạn không phải thành viên của dự án chứa app này | Nhờ quản trị viên thêm bạn vào dự án |
 
-![Các trạng thái của thẻ](images/v2/linked-apps-card-states.png){ width="720" }
+![Các trạng thái của thẻ](images/v2/linked-apps-card-states.vi.png){ width="720" }
 *① Bình thường · ② AI vừa gửi bản sửa, cùng thẻ hiện badge **v3** · ③ Không tải được ảnh thu nhỏ · ④ Người xem không phải thành viên.*
 
 ### 4.5 Thu hồi quyền đã cấp {#revoke}
@@ -166,7 +166,7 @@ Cài đặt dự án → **Liên kết** → **Ứng dụng liên kết** → **
 | **Khoá công khai (JWK)** | Dán đoạn JSON đội app gửi. **Tuyệt đối không dán khoá bí mật.** | `{"kty":"EC","crv":"P-256","kid":"key-1",…}` |
 | **Mục ứng dụng nhận** *(tuỳ chọn)* | Chọn **"Cho phép gửi HTML đến ứng dụng qua API"** nếu muốn AI gửi mockup sang | |
 
-![Form thêm ứng dụng](images/v2/linked-apps-add-form.png){ width="720" }
+![Form thêm ứng dụng](images/v2/linked-apps-add-form.vi.png){ width="720" }
 *Form thêm ứng dụng, gồm ba nhóm **Thông tin cơ bản**, **Đăng nhập**, **Khoá công khai** và ô **Mục ứng dụng nhận**. Nút **Cấp ID ứng dụng** ở góc dưới bên phải.*
 
 Bấm **Cấp ID ứng dụng**.
@@ -175,7 +175,7 @@ Bấm **Cấp ID ứng dụng**.
 
 Màn hình hiện **ID ứng dụng** và **ID dự án**. Gửi cả hai cho đội phát triển app để họ thêm vào cấu hình của app.
 
-![Màn đã cấp ID ứng dụng](images/v2/linked-apps-app-id-issued.png){ width="720" }
+![Màn đã cấp ID ứng dụng](images/v2/linked-apps-app-id-issued.vi.png){ width="720" }
 *Màn **Đã cấp ID ứng dụng**: các bước đội app cần làm, **ID ứng dụng**, **ID dự án** và nút **Xác minh và thêm**.*
 
 > ⚠️ **Đừng đóng màn hình này.** Đóng hoặc chuyển sang màn khác thì lần đăng ký bị huỷ và ID đó không dùng được nữa. ID cũng hết hạn sau **24 giờ**.
@@ -200,7 +200,7 @@ Bấm **Mở** ở dòng của app, xem có vào được app với đúng tên 
 | 🟠 **Đang tạm khoá** | Bạn (hoặc quản trị viên khác) đã tạm khoá | Bấm **Mở khoá** khi muốn dùng lại |
 | 🔴 **Giới hạn IP** | Dự án đang bật giới hạn IP nên không dùng được app | Xem cài đặt giới hạn IP của dự án |
 
-![Danh sách app với đủ các trạng thái](images/v2/linked-apps-list-statuses.png){ width="720" }
+![Danh sách app với đủ các trạng thái](images/v2/linked-apps-list-statuses.vi.png){ width="720" }
 *Từ trên xuống: **Đã kết nối** (có nút Mở) · **Giới hạn IP** (nút Mở bị tắt) · **Đang tạm khoá** · **Chưa kết nối**.*
 
 > MoMorph tự kiểm tra app **mỗi giờ**. Nếu app lỗi kéo dài, trạng thái chuyển sang **Chưa kết nối** và không tự trở lại: cần xác minh lại.
