@@ -24,7 +24,6 @@ SUMMARY = (
 PAGES = [
     ("index", "Home"),
     ("v2-user-guide", "MoMorph V2 User Guide"),
-    ("linked-apps", "Linked Apps"),
     ("v1-to-v2-migration", "Migrating from V1 to V2"),
     ("v2-release-notes", "MoMorph V2 Release Notes"),
     ("archived/general-user-guide", "V1 General User Guide (archived)"),
@@ -41,8 +40,8 @@ LANGS = [
 ]
 
 
-V2_PAGES = PAGES[1:5]
-V2_SUMMARY = "MoMorph V2 only: the usage guide, the Linked Apps guide, the V1 to V2 migration guide and the release notes."
+V2_PAGES = PAGES[1:4]
+V2_SUMMARY = "MoMorph V2 only: the usage guide, the V1 to V2 migration guide and the release notes."
 
 
 def _read(docs_dir, base, lang):
