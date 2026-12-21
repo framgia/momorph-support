@@ -4,6 +4,65 @@ Các cập nhật của MoMorph V2 (Web · Figma Plugin · MCP/API). Bản phát
 
 <!-- Chỉ sửa file này ở sun-asterisk-internal/momorph docs/release-notes/; workflow sync-release-notes.yml copy sang đây, sửa ở momorph-support sẽ bị ghi đè. Mỗi lần release: thêm khối "## ngày {#ngày}" mới lên trên cùng (cả bản ja). -->
 
+## 2026-12-21 {#2026-12-21}
+
+!!! warning "Sau khi cập nhật, vui lòng"
+    - Tải lại trang web đang mở. Nếu trang hiện thiếu giao diện ngay sau khi cập nhật, tải lại trang là hết.
+    - **Cập nhật Figma Plugin:** đóng file Figma rồi mở lại file đó, sau đó mới mở Figma Plugin. Plugin bản cũ không vào thẳng board của file đã kết nối mà mở trang Kết nối. File đã chuyển sang project khác chỉ dùng được với plugin bản mới.
+    - **MCP:** cập nhật `@momorph/mcp` lên 8.1.0 để AI agent được báo khi trang sắp đầy.
+
+**📋 Danh sách project dạng bảng (Web)**
+
+- Danh sách project hiển thị dạng bảng, gồm tên và mô tả, Owner và ngày cập nhật. Project bạn sở hữu hiện chữ "(bạn)" cạnh tên Owner.
+- Tìm project theo tên. Sắp xếp theo ngày tạo mới nhất, cập nhật gần nhất hoặc tên (A→Z).
+- Thêm mô tả project (tối đa 200 ký tự) khi tạo project hoặc sửa thông tin project.
+- Bản nháp project mới vẫn còn khi tải lại trang. Nếu tạo project bị lỗi, thông báo lỗi hiện ngay trong hộp thoại.
+
+**🗂️ Danh mục màn**
+
+- **Web:** **Danh sách màn hình** được nhóm theo danh mục. Để thêm danh mục, bấm nút + rồi chọn **Thêm danh mục**. Chuyển màn sang danh mục khác bằng menu **Chuyển tới danh mục** hoặc kéo thả.
+- **Figma Plugin:** tab **Màn của project** nhóm màn theo danh mục. Bạn thêm, đổi tên, xoá danh mục, chuyển màn giữa các danh mục và kéo tiêu đề danh mục để đổi thứ tự.
+
+**🧩 Ứng dụng đã kết nối**
+
+- Quản trị viên vào **Cài đặt project**, chọn **Ứng dụng đã kết nối**, bấm **Thêm ứng dụng** rồi đăng ký URL của ứng dụng mà nhóm đã chuẩn bị. Thành viên mở ứng dụng ngay từ canvas bằng chính tài khoản MoMorph.
+- AI agent gửi trang HTML sang ứng dụng bằng tool MCP `send_linked_app_item`.
+- Xem cách dùng chi tiết tại [Ứng dụng liên kết](v2-user-guide.md#linked-apps) trong hướng dẫn sử dụng.
+- Project đang bật giới hạn IP thì chưa dùng được ứng dụng đã kết nối.
+
+**📄 Trang lưu được nhiều thay đổi hơn**
+
+- Giới hạn số thay đổi của một trang tăng gấp đôi. Trang trước đây bị khoá vì đầy giờ lưu tiếp được.
+- Trang gần tới giới hạn hiện cảnh báo **Trang sắp đầy**. Khi đó hãy thêm nội dung mới ở một trang khác.
+- Khi trang gần tới giới hạn, MoMorph tự dọn lịch sử chỉnh sửa cũ để trang lưu tiếp được. Trước khi dọn, hệ thống tạo phiên bản **Trước khi dọn lịch sử**, và Dòng thời gian hiện mốc **Đã dọn lịch sử chỉnh sửa**.
+- AI agent dùng MCP cũng nhận cảnh báo khi ghi vào trang sắp đầy.
+
+**🔐 Kết nối Figma Plugin an toàn hơn**
+
+- Menu tài khoản trên trang Danh sách project có mục **Kết nối Figma plugin**. Mục này liệt kê plugin đang đăng nhập và các file đã kết nối với project. Mục này cũng có nút đăng xuất plugin trên mọi thiết bị.
+- Khi Figma plugin kết nối với tài khoản của bạn, bạn nhận thông báo ở biểu tượng chuông. Nếu bạn không tự mở plugin, hãy đăng xuất plugin trên mọi thiết bị.
+- Khi file cần xác nhận, plugin báo **File này cần xác nhận trên web**. Bấm **Tiếp theo** để mở web, rồi nhập mã đang hiện trong plugin. Plugin cũng hỏi lại khi file đã chuyển sang project khác.
+
+**💬 Comment trên bảng spec**
+
+- Người tạo thread nhận thông báo khi thread được giải quyết hoặc mở lại.
+- Người xem (viewer) chỉ giải quyết hoặc mở lại được thread do chính mình tạo.
+- Mỗi tin nhắn nhắc tên tối đa 20 người.
+- **Mention trong comment viết trước bản này hiện như chữ thường** và không còn tô màu. Sửa comment cũ cũng không gửi thông báo mention. Nội dung comment không bị mất.
+
+**📊 Bảng spec**
+
+- Kéo nhiều hàng đã chọn cùng lúc trên Web và Figma Plugin.
+- Badge số trên ảnh preview phóng to hoặc thu nhỏ cùng với ảnh.
+
+**🛠️ Cải thiện khác**
+
+- Xoá kết nối GitHub: hộp thoại cho biết số action tạo GitHub Issue bị ảnh hưởng, và báo rằng chi tiết source của các node đang tham chiếu kết nối đó sẽ bị xoá.
+- Màn hình báo bị chặn IP liệt kê admin của project để bạn biết cần liên hệ ai.
+- Chữ trên giao diện Web và Figma Plugin đã được chỉnh theo bản đã duyệt.
+- Phím mũi tên và phím Escape không còn làm node di chuyển khi đang mở menu hoặc hộp thoại của node.
+- Node frame Figma chưa có ảnh thì hiện khung 4:3 kèm ảnh thu nhỏ.
+
 ## 2026-12-10 {#2026-12-10}
 
 !!! warning "Sau khi cập nhật, vui lòng"
