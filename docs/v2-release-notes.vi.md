@@ -4,6 +4,73 @@ Các cập nhật của MoMorph V2 (Web · Figma Plugin · MCP/API). Bản phát
 
 <!-- Chỉ sửa file này ở sun-asterisk-internal/momorph docs/release-notes/; workflow sync-release-notes.yml copy sang đây, sửa ở momorph-support sẽ bị ghi đè. Mỗi lần release: thêm khối "## ngày {#ngày}" mới lên trên cùng (cả bản ja). -->
 
+## 2026-12-24 {#2026-12-24}
+
+Bản này giúp quản trị viên xem và cấp quyền vào trang dễ hơn, cho phép đặt tiêu đề cho ảnh trên canvas, và giữ lại bình luận bạn đang viết dở trên bảng spec.
+
+!!! warning "Sau khi cập nhật, vui lòng"
+    - Tải lại trang web đang mở.
+    - **Cập nhật Figma Plugin:** đóng file Figma rồi mở lại file đó, sau đó mới mở Figma Plugin.
+    - Dự án thuộc tổ chức khác: cài lại plugin bằng file manifest. Xem [Cài plugin bằng file manifest](v2-user-guide.md#install-manifest).
+    - **MCP:** nếu bạn dùng AI agent, hãy cập nhật `@momorph/mcp` lên 8.2.0. Xem thay đổi ở mục **MCP/API** bên dưới.
+
+**🔑 Biết ai mở được trang nào (dành cho quản trị viên)**
+
+- **Xem quyền của từng thành viên:** mở **Cài đặt project** → **Quản lý thành viên**. Nếu project có trang giới hạn, cạnh mỗi thành viên có nhãn như **Trang giới hạn 1/3**, nghĩa là người đó mở được 1 trong 3 trang giới hạn. Bấm nhãn này để xem từng trang, và biết quyền được **Cấp riêng** hay **Cấp qua nhóm**.
+- **Xem mỗi role làm được gì:** cũng ở màn này, bấm **Chú thích role**.
+- **Cấp quyền nhanh hơn:** mở menu ⋯ của trang, chọn **Phân quyền**, rồi gõ tên hoặc email vào ô **Tìm user hoặc group**. Trang bộ lọc giờ cũng có mục **Phân quyền**.
+
+**🖼️ Đặt tiêu đề cho ảnh trên canvas**
+
+- Chọn ảnh rồi bấm **Thêm tiêu đề** ở phía trên ảnh. Muốn sửa, bấm đúp vào tiêu đề. Ảnh bạn dán vào canvas cũng đặt được tiêu đề.
+- Tiêu đề bạn đã đặt, sửa hoặc xoá không còn bị AI agent ghi đè khi agent cập nhật ảnh.
+
+**💬 Không mất bình luận đang viết dở trên bảng spec**
+
+- Bạn chuyển sang tab hoặc màn khác rồi quay lại, nội dung đang viết vẫn còn. Nội dung này sẽ mất nếu bạn tải lại hoặc đóng trang, nên trình duyệt sẽ hỏi bạn trước.
+- Nếu việc gửi bình luận bị lỗi sau khi bạn đã rời thread, một thông báo hiện ra ở tab **Specs**. Bấm **Mở comment** để quay lại thread và gửi lại.
+- Khi bạn mở một thread mà ô của nó đang bị Filter ẩn đi, bảng sẽ bỏ Filter. Bấm **Hoàn tác** trong thông báo để bật lại Filter.
+- Khi mở bình luận của một ô, bảng tự cuộn để ô đó không bị che.
+
+**🗄️ Mục đã lưu trữ được giữ 45 ngày**
+
+- Bạn có 45 ngày để khôi phục mục trong tab **Đã lưu trữ** của bảng spec, trước đây là 30 ngày. Hết 45 ngày, mục và bình luận của mục sẽ bị xoá.
+- Mục đã bị xoá tự động trước bản này không khôi phục được.
+
+**📄 Báo đúng khi trang đã đầy**
+
+- Khi trang không nhận thêm thay đổi, cảnh báo **Trang đã đầy** hiện ngay trên canvas. Trước đây cảnh báo vẫn ghi là trang sắp chạm giới hạn. Bạn vẫn xoá được nội dung trên trang, hoặc bấm **Thêm trang mới** để làm việc tiếp.
+- Tải lại trang đã đầy không còn hiện lại thông báo **Thay đổi vừa rồi chưa được lưu** khi bạn chưa sửa gì thêm.
+- AI agent ghi vào trang đã đầy được báo tên trang, và được hướng dẫn ghi sang trang khác thay vì gửi lại.
+
+**✨ Cải thiện**
+
+- Khi ảnh bạn dán hoặc thả vào canvas tải lên thất bại, thông báo cho biết bao nhiêu ảnh không được thêm.
+- Hộp thoại xoá mục cho biết bình luận của mục cũng bị xoá.
+- Màn hình báo bị chặn IP hiện tối đa hai quản trị viên để bạn liên hệ, trong đó owner được ghi đầu tiên.
+
+**🛠️ Sửa lỗi**
+
+- Chữ bạn đang gõ trong ghi chú không còn bị thay mất khi người khác hoặc AI agent sửa cùng ghi chú đó.
+- Di chuyển node bằng phím mũi tên: vị trí cuối cùng được lưu đúng, không còn lùi một bước sau khi tải lại trang.
+- Số trên tab **Chờ duyệt** đếm đủ các mục đang chờ bạn duyệt, kể cả mục bạn đã đọc.
+- Bấm vào thông báo bình luận của một màn đã bị xoá không còn đưa bạn sang màn khác.
+- Tiêu đề cấp 4 (H4) trong **Tổng quan màn hình** hiện đúng kiểu tiêu đề trên Web và Figma Plugin.
+- **Figma Plugin:** layer nằm trong Slot đã sửa không còn bị báo mất liên kết.
+
+**🤖 MCP/API**
+
+- Tool mới `list_spec_comments` giúp AI agent đọc các thread bình luận chưa giải quyết của một màn.
+- AI agent chỉnh được căn lề, độ đậm và cỡ chữ của hình khối, ghi chú dán và văn bản bằng `add_node`, `upsert_node`, `update_node` và `apply_graph_batch`.
+- **Cần kiểm tra nếu bạn tự gọi API:**
+    - `fontSize` chỉ nhận `"auto"` hoặc một trong các cỡ 6, 8, 10, 12, 14, 16, 18, 24, 32, 40. Giá trị khác bị từ chối.
+    - Khi ghi vào trang đã đầy, mã lỗi là `page_too_many_ops`, trước đây là `board_too_many_ops`. Hãy ghi nội dung mới vào trang khác.
+    - Request quá lớn bị từ chối với mã `413`. Nếu nhận mã `503` `body_memory_busy`, hãy đợi một chút rồi gửi lại.
+
+**⚠️ Giới hạn đã biết**
+
+- Figma Plugin chưa đồng bộ được thông tin variable của file Figma có trên khoảng 40.000 variable, và chưa hiện thông báo khi gặp trường hợp này.
+
 ## 2026-12-21 {#2026-12-21}
 
 !!! warning "Sau khi cập nhật, vui lòng"
